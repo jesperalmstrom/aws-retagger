@@ -5,6 +5,7 @@ A production-ready Python CLI tool that scans AWS resources across multiple name
 ## What It Does
 
 AWS Retagger helps you:
+
 - Find AWS resources across multiple profiles and regions based on existing tags
 - Apply new tags to those resources
 - Optionally remove old tags after applying new ones
@@ -120,21 +121,27 @@ retagger -ok Department -ov Engineering -nk Department -nv Platform -l DEBUG
 ## Resource Groups Tagging API Notes and Limitations
 
 ### Service Coverage
+
 The Resource Groups Tagging API supports most AWS services, but not all. Some notable limitations:
+
 - Not all resource types support tagging
 - Some services have their own tagging APIs with different behaviors
 - New services may not be immediately supported
 
 ### Batch Operations
+
 - Maximum 20 resource ARNs per `tag_resources` or `untag_resources` call
 - The tool automatically handles batching for you
 
 ### Eventual Consistency
+
 - Tag changes may not be immediately visible in all AWS APIs
 - Allow time for propagation when verifying results
 
 ### Permissions Required
+
 Your AWS credentials need these permissions:
+
 ```json
 {
     "Version": "2012-10-17",
@@ -154,6 +161,7 @@ Your AWS credentials need these permissions:
 ```
 
 ### Organization and SSO Considerations
+
 - Cross-account access requires appropriate assume role permissions
 - SSO profiles should work if properly configured with AWS CLI
 - Some organization-level restrictions may apply
@@ -161,17 +169,20 @@ Your AWS credentials need these permissions:
 ## Exit Codes and Logging
 
 ### Exit Codes
+
 - `0`: Success - all operations completed without errors
 - `1`: Error - one or more operations failed or were interrupted
 
 ### Logging Levels
+
 - `ERROR`: Only critical errors that prevent operation
 - `WARNING`: Non-fatal issues (e.g., permission denied for specific regions)
 - `INFO`: General progress information (default)
 - `DEBUG`: Detailed operation information including API calls
 
 ### Log Format
-```
+
+```log
 2024-01-15 10:30:45 - retagger - INFO - Processing profile: production
 2024-01-15 10:30:46 - retagger - INFO - Found 25 resources in us-east-1 (processed 1 pages)
 2024-01-15 10:30:47 - retagger - INFO - Region us-east-1 complete: 25 tagged, 25 untagged, 0 errors
@@ -208,6 +219,7 @@ black --check src/
 ```
 
 ### Configuration
+
 - Black: 100 character line length, Python 3.11+ target
 - Ruff: E, F, I, UP, B rule sets enabled, ignores E501 (line length)
 
