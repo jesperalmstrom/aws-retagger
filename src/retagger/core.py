@@ -117,7 +117,8 @@ class RetagRunner:
                 return []
             
             if self.sso_session:
-                self.logger.info(f"Found {len(sso_admin_profiles)} SSO Admin profiles for session '{self.sso_session}': {sso_admin_profiles}")
+                self.logger.info(f"Found {len(sso_admin_profiles)} SSO Admin profiles for session '{self.sso_session}'")
+                self.logger.debug(f"Profiles: {sso_admin_profiles}")
             else:
                 self.logger.info(f"Found {len(sso_admin_profiles)} SSO Admin profiles: {sso_admin_profiles}")
             return sso_admin_profiles
